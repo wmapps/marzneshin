@@ -111,6 +111,38 @@
                     "copied": "Subscription Link Copied",
                     "copy": "Copy Subscription Link",
                     "error": "Unable to copy Subscription Link"
+                },
+                "client_links": {
+                    "tab": "Client Links",
+                    "title": "Client Links & QR",
+                    "reality": "Reality link (primary)",
+                    "primary": "Client link (primary)",
+                    "hysteria2": "Hysteria2 link (fallback)",
+                    "copy": "Copy link",
+                    "copied": "Link copied",
+                    "error": "Unable to copy link",
+                    "error_fetch": "Could not load links. Assign a service with an active inbound to this user.",
+                    "empty": "No links yet - assign a service with an active inbound to this user.",
+                    "loading": "Loading links...",
+                    "download_html": "Download HTML",
+                    "download_pdf": "Download PDF",
+                    "download_pdf_blocked": "Could not open the print window - please allow pop-ups for this site.",
+                    "doc": {
+                        "title": "Your VPN access",
+                        "for": "Access for",
+                        "primary_title": "Main link",
+                        "step1_title": "1. Install the app",
+                        "step1_item": "Android / iOS / Windows / macOS: install Hiddify (free).",
+                        "step2_title": "2. Scan the QR code",
+                        "step2_hint": "In Hiddify tap + (top right) -> Add from QR code and scan this code. Or copy the link below and choose Add from clipboard.",
+                        "reality_title": "Main link (Reality)",
+                        "fallback_title": "Fallback link (Hysteria2)",
+                        "fallback_hint": "Only if the main link does not connect - import it the same way:",
+                        "step3_title": "3. Connect",
+                        "step3_item1": "Tap the new entry and press Connect.",
+                        "step3_item2": "Done - all traffic now goes through the server.",
+                        "note": "This link is your personal key - do not share it and do not post it publicly."
+                    }
                 }
             },
             "services-alert": {

@@ -20,6 +20,7 @@ import {
     SubscriptionActions,
     QRCodeSection,
     UserInfoTable,
+    ClientLinksSection,
 } from "./user-info";
 
 interface UsersSettingsDialogProps extends SettingsDialogProps {
@@ -54,6 +55,9 @@ export const UsersSettingsDialog: FC<UsersSettingsDialogProps> = ({
                                     <TabsTrigger className="w-full" value="subscription">
                                         {t("subscription")}
                                     </TabsTrigger>
+                                    <TabsTrigger className="w-full" value="client-links">
+                                        {t("page.users.settings.client_links.tab")}
+                                    </TabsTrigger>
                                     <TabsTrigger className="w-full" value="nodes-usage">
                                         {t("page.users.nodes-usage")}
                                     </TabsTrigger>
@@ -70,6 +74,9 @@ export const UsersSettingsDialog: FC<UsersSettingsDialogProps> = ({
                                 <TabsContent value="subscription">
                                     <QRCodeSection entity={entity} />
                                     <SubscriptionActions entity={entity} />
+                                </TabsContent>
+                                <TabsContent value="client-links">
+                                    <ClientLinksSection entity={entity} />
                                 </TabsContent>
                                 <TabsContent value="nodes-usage">
                                     <UserNodesUsageWidget user={entity} />
