@@ -14,8 +14,9 @@ import {
     UserNodesUsageWidget,
     type UserType,
 } from "@marzneshin/modules/users";
-import { type FC } from "react";
+import { type FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSubscriptionStatus, useShowClientLinks } from "@marzneshin/common/utils";
 import {
     SubscriptionActions,
     QRCodeSection,
@@ -37,6 +38,19 @@ export const UsersSettingsDialog: FC<UsersSettingsDialogProps> = ({
     isPending,
 }) => {
     const { t } = useTranslation();
+    // Client Links tab: always available while subscription is not a working public endpoint;
+    // once subscription is active it is shown only if the admin kept the preference on.
+    const { isActive: subscriptionActive } = useSubscriptionStatus(entity?.subscription_url);
+    const [showClientLinks] = useShowClientLinks();
+    const clientLinksVisible = !subscriptionActive || showClientLinks;
+
+    // Controlled tab value so that if the currently-open client-links tab becomes hidden
+    // (subscription resolves to active with the preference off), we fall back to "info"
+    // instead of leaving a blank panel with no selected trigger.
+    const [tab, setTab] = useState("info");
+    useEffect(() => {
+        if (!clientLinksVisible && tab === "client-links") setTab("info");
+    }, [clientLinksVisible, tab]);
 
     return (
         <SettingsDialog open={open} onClose={onClose} onOpenChange={onOpenChange}>
@@ -44,7 +58,7 @@ export const UsersSettingsDialog: FC<UsersSettingsDialogProps> = ({
                 Component={
                     entity ? (
                         <ScrollArea className="flex flex-col gap-4 h-full">
-                            <Tabs defaultValue="info" className="w-full h-fit">
+                            <Tabs value={tab} onValueChange={setTab} className="w-full h-fit">
                                 <TabsList className="w-full bg-accent">
                                     <TabsTrigger className="w-full" value="info">
                                         {t("user_info")}
@@ -55,9 +69,11 @@ export const UsersSettingsDialog: FC<UsersSettingsDialogProps> = ({
                                     <TabsTrigger className="w-full" value="subscription">
                                         {t("subscription")}
                                     </TabsTrigger>
-                                    <TabsTrigger className="w-full" value="client-links">
-                                        {t("page.users.settings.client_links.tab")}
-                                    </TabsTrigger>
+                                    {clientLinksVisible && (
+                                        <TabsTrigger className="w-full" value="client-links">
+                                            {t("page.users.settings.client_links.tab")}
+                                        </TabsTrigger>
+                                    )}
                                     <TabsTrigger className="w-full" value="nodes-usage">
                                         {t("page.users.nodes-usage")}
                                     </TabsTrigger>
@@ -75,9 +91,11 @@ export const UsersSettingsDialog: FC<UsersSettingsDialogProps> = ({
                                     <QRCodeSection entity={entity} />
                                     <SubscriptionActions entity={entity} />
                                 </TabsContent>
-                                <TabsContent value="client-links">
-                                    <ClientLinksSection entity={entity} />
-                                </TabsContent>
+                                {clientLinksVisible && (
+                                    <TabsContent value="client-links">
+                                        <ClientLinksSection entity={entity} />
+                                    </TabsContent>
+                                )}
                                 <TabsContent value="nodes-usage">
                                     <UserNodesUsageWidget user={entity} />
                                 </TabsContent>

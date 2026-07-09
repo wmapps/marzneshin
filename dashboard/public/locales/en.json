@@ -93,6 +93,13 @@
     },
     "settings": {
       "subscription-settings": {
+        "status": {
+          "active": "Active",
+          "inactive": "Inactive",
+          "checking": "Checking..."
+        },
+        "show-client-links": "Show Client Links tab anyway",
+        "locked-note": "Subscription is not reachable - these settings have no effect until the /sub endpoint is publicly exposed. The static Client Links tab stays available.",
         "template-on-acceptance": "Template on Acceptance",
         "placeholder-remark": "Placeholder Remark",
         "placeholder-if-disabled": "Placeholder if Disabled",
