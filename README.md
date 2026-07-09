@@ -42,6 +42,7 @@
   - [Docs](#docs)
   - [Features](#features)
   - [Supported Languages](#supported-languages)
+- [Fork additions](#fork-additions)
 - [Marznode](#marznode)
 - [Donation](#donation)
 - [License](#license)
@@ -90,6 +91,26 @@ Marzneshin documentation may be found [here](https://docs.marzneshin.org).
 - Persian
 - Arabic
 - Simplified Chinese
+
+# Fork additions
+
+This fork adds a few dashboard features and adopts some upstream fixes on top of Marzneshin.
+
+- **Client Links tab** in the user settings dialog: shows the ready-to-share per-user
+  config links (`vless://` primary, `hysteria2://` fallback), a QR of the primary link, and
+  **Download HTML / Download PDF** buttons that generate a localized per-user setup guide.
+  Links are read directly from `GET {subscription_url}/links`, so this works even when the
+  panel is localhost-only and no public subscription endpoint is exposed.
+- **Live subscription status gating**: the subscription settings widget shows an
+  **Active/Inactive** badge derived from a live reachability probe of the subscription URL.
+  While the URL is local-only, the subscription rules form is locked (it has no effect until
+  `/sub` is publicly exposed) and the Client Links tab is always available. A **"Show Client
+  Links tab anyway"** toggle (stored in `localStorage`) lets you keep or hide the tab once
+  subscription is active.
+- **Adopted upstream fixes**: marznode gRPC stream-deadlock / stale-SSL handling
+  ([#932](https://github.com/marzneshin/marzneshin/pull/932)) and total usage statistics
+  ([#908](https://github.com/marzneshin/marzneshin/pull/908),
+  [#909](https://github.com/marzneshin/marzneshin/pull/909)).
 
 # marznode
 
