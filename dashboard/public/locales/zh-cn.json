@@ -173,6 +173,38 @@
           "copied": "订阅链接已复制",
           "copy": "订阅链接",
           "error": "无法复制订阅链接"
+        },
+        "client_links": {
+          "tab": "客户端链接",
+          "title": "客户端链接和二维码",
+          "reality": "Reality 链接（主）",
+          "primary": "客户端链接（主）",
+          "hysteria2": "Hysteria2 链接（备用）",
+          "copy": "复制链接",
+          "copied": "链接已复制",
+          "error": "无法复制链接",
+          "error_fetch": "无法加载链接。请为此用户分配一个带有活动 inbound 的服务。",
+          "empty": "暂无链接 - 请为此用户分配一个带有活动 inbound 的服务。",
+          "loading": "正在加载链接...",
+          "download_html": "下载 HTML",
+          "download_pdf": "下载 PDF",
+          "download_pdf_blocked": "无法打开打印窗口 - 请允许此站点的弹出窗口。",
+          "doc": {
+            "title": "您的 VPN 访问",
+            "for": "访问用户",
+            "primary_title": "主链接",
+            "step1_title": "1. 安装应用",
+            "step1_item": "Android / iOS / Windows / macOS：安装 Hiddify（免费）。",
+            "step2_title": "2. 扫描二维码",
+            "step2_hint": "在 Hiddify 中点击右上角 + -> 从二维码添加，扫描此码。或复制下方链接并选择从剪贴板添加。",
+            "reality_title": "主链接（Reality）",
+            "fallback_title": "备用链接（Hysteria2）",
+            "fallback_hint": "仅当主链接无法连接时 - 以相同方式导入：",
+            "step3_title": "3. 连接",
+            "step3_item1": "点击新条目并按连接。",
+            "step3_item2": "完成 - 所有流量现在都经过服务器。",
+            "note": "此链接是您的个人密钥 - 请勿分享或公开发布。"
+          }
         }
       },
       "services-alert": {
