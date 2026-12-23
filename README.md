@@ -107,6 +107,8 @@ This fork adds a few dashboard features and adopts some upstream fixes on top of
   `/sub` is publicly exposed) and the Client Links tab is always available. A **"Show Client
   Links tab anyway"** toggle (stored in `localStorage`) lets you keep or hide the tab once
   subscription is active.
+- **Hysteria2 certificate pin**: `HYSTERIA2_PIN_SHA256` in the panel's `.env` adds `pinSHA256` to
+  every `hysteria2://` share link. The one pin applies to all Hysteria2 hosts.
 - **Adopted upstream fixes**: marznode gRPC stream-deadlock / stale-SSL handling
   ([#932](https://github.com/marzneshin/marzneshin/pull/932)) and total usage statistics
   ([#908](https://github.com/marzneshin/marzneshin/pull/908),

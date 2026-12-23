@@ -5,6 +5,8 @@ import random
 import secrets
 from collections import defaultdict
 from datetime import datetime as dt, timedelta
+
+# nosemgrep: python.lang.compatibility.python37.python37-compatibility-importlib2 - runs on 3.12
 from importlib import resources
 from typing import Literal, Union, List, Type
 from uuid import UUID
@@ -31,6 +33,7 @@ from app.config.env import (
     XRAY_SUBSCRIPTION_TEMPLATE,
     SINGBOX_SUBSCRIPTION_TEMPLATE,
     CLASH_SUBSCRIPTION_TEMPLATE,
+    HYSTERIA2_PIN_SHA256,
     SUBSCRIPTION_PAGE_TEMPLATE,
 )
 from app.db import GetDB
@@ -43,10 +46,12 @@ from app.models.proxy import (
 from app.models.settings import SubscriptionSettings
 from app.models.user import UserResponse, UserExpireStrategy
 from app.templates import render_template
+from app.utils.hysteria2 import PinnedV2Data, parse_pin
 from app.utils.keygen import gen_uuid, gen_password, generate_curve25519_pbk
 from app.utils.system import get_public_ip, readable_size
 
 SERVER_IP = get_public_ip()
+HYSTERIA2_PIN = parse_pin(HYSTERIA2_PIN_SHA256)
 
 ACTIVITY_EMOJIS = {
     True: "✅",
@@ -321,7 +326,7 @@ def create_config(
         else None
     )
 
-    data = V2Data(
+    data = PinnedV2Data(
         host.inbound.protocol.value if host.inbound else host.host_protocol,
         host.remark.format_map(format_variables),
         host.address.format_map(format_variables),
@@ -352,6 +357,7 @@ def create_config(
             else None
         ),
         allow_insecure=host.allowinsecure,
+        pin_sha256=HYSTERIA2_PIN,
         uuid=auth_uuid,
         password=auth_password,
         ed25519=generate_curve25519_pbk(key),

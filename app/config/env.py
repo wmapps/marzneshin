@@ -37,6 +37,9 @@ SUBSCRIPTION_URL_PREFIX = config("SUBSCRIPTION_URL_PREFIX", default="").strip(
     "/"
 )
 
+# SHA-256 of the hysteria2 server certificate, added to hysteria2 share links
+HYSTERIA2_PIN_SHA256 = config("HYSTERIA2_PIN_SHA256", default="")
+
 TELEGRAM_API_TOKEN = config("TELEGRAM_API_TOKEN", default="")
 TELEGRAM_ADMIN_ID = config(
     "TELEGRAM_ADMIN_ID",
