@@ -1,12 +1,15 @@
-FROM node:20-slim AS frontend-build
+FROM node:24-slim AS frontend-build
 
 WORKDIR /app
 
 COPY . .
 
+# Build stage, discarded: distro versions float with the base image.
+# hadolint ignore=DL3008,DL3015
 RUN apt-get update && apt-get install make git -y
 
-RUN npm install -g pnpm
+# pnpm 11 fails with ERR_PNPM_IGNORED_BUILDS on this lockfile.
+RUN npm install -g pnpm@10
 
 RUN make dashboard-deps && make dashboard-build
 
@@ -20,6 +23,8 @@ COPY --from=frontend-build /app/dashboard/dist /app/dashboard/dist
 
 COPY . /app
 
+# Distro versions float with the base image.
+# hadolint ignore=DL3008
 RUN apt-get update -y \
     && apt-get install make git gcc g++ python3-dev -y --no-install-recommends \
     && pip install --no-cache-dir -r /app/requirements.txt \  

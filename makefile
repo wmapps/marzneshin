@@ -4,7 +4,7 @@ start:
 	python main.py
 
 dashboard-deps:
-	pnpm install --prefix ./dashboard
+	pnpm install --frozen-lockfile --prefix ./dashboard
 
 dashboard-build:
 	cd dashboard; VITE_BASE_API=/api/ npm run build --if-present -- --outDir 'dist' --assetsDir 'static'
